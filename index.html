@@ -375,11 +375,8 @@ img{max-width:100%}
         if(k<b.title.length)setTimeout(type,55+Math.random()*60); else schedule();})();}
     })();
   }
-  function schedule(){clearTimeout(timer);timer=setTimeout(function(){show((cur+1)%books.length)},5500);}
-  dots.forEach(function(d,i){d.addEventListener('click',function(){clearTimeout(timer);if(i!==cur)show(i);})});
-  var hero=$('#top');
-  hero.addEventListener('mouseenter',function(){clearTimeout(timer)});
-  hero.addEventListener('mouseleave',schedule);
+  function schedule(){clearTimeout(timer);timer=setTimeout(function(){show((cur+1)%books.length)},5000);}
+  dots.forEach(function(d,i){d.addEventListener('click',function(){clearTimeout(timer);if(i!==cur)show(i);else schedule();})});
   schedule();
 
   /* header, progress, back to top */
